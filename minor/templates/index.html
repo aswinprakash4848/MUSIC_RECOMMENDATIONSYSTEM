@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A functional, responsive, monochrome Content-Based Music Recommendation System with dataset upload, media player, and recommendation output boxes.">
+  <title>MONO // Content-Based Music Recommendation System</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="mono-header" role="banner">
+    <div class="header-container">
+      <div class="brand">
+        <a href="#home" class="brand-title">MONO // REC</a>
+        <span class="brand-subtitle">CONTENT-BASED AUDIO RECOMMENDER</span>
+      </div>
+      <nav class="mono-nav" aria-label="Main Navigation">
+        <a href="#three-boxes-section" class="nav-link" id="nav-workspace">3-BOX WORKSPACE</a>
+        <a href="#box-upload" class="nav-link" id="nav-upload">BOX 1: UPLOAD</a>
+        <a href="#box-player" class="nav-link" id="nav-player">BOX 2: PLAYER</a>
+        <a href="#box-output" class="nav-link" id="nav-output">BOX 3: OUTPUT</a>
+        <a href="#favorites-section" class="nav-link" id="nav-favorites">
+          FAVORITES <span class="badge" id="favorites-count-badge">0</span>
+        </a>
+        <a href="#algorithm-section" class="nav-link" id="nav-algorithm">METHODOLOGY</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-content">
+    <!-- SECTION A: HOME / HERO -->
+    <section class="section hero-section" id="home" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="meta-tag">PURE MONOCHROME // 3-BOX UNIFIED WORKSPACE</span>
+            <h1 id="hero-title" class="hero-heading">CONTENT-BASED MUSIC RECOMMENDATION ENGINE</h1>
+            <p class="hero-lead">
+              Precision audio-feature matching across three unified panels: <strong>Box 1</strong> for dataset upload and acoustic preferences, <strong>Box 2</strong> for active monochrome media playback and waveform inspection, and <strong>Box 3</strong> for ranked recommendation output.
+            </p>
+            <div class="hero-actions">
+              <a href="#three-boxes-section" class="btn btn-primary" id="btn-hero-start">LAUNCH 3-BOX WORKSPACE</a>
+              <button type="button" class="btn btn-secondary" id="btn-hero-sample">LOAD DEMO DATASET</button>
+            </div>
+          </div>
+          <div class="hero-aside">
+            <div class="info-card">
+              <div class="info-card-header">CORE PRINCIPLES</div>
+              <ul class="principles-list">
+                <li><strong>No Fabricated Metadata:</strong> Track titles are never invented; stable IDs are preserved.</li>
+                <li><strong>Weighted Normalized Distance:</strong> Features are min-max scaled to prevent decibel dominance.</li>
+                <li><strong>Transparent Explanations:</strong> Every match score reports proximity by feature.</li>
+                <li><strong>Strict 1-Bit Aesthetic:</strong> Exclusively #000000 and #FFFFFF across all screens.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIFIED 3-BOX WORKBENCH SECTION -->
+    <section class="section workspace-section" id="three-boxes-section" aria-labelledby="workspace-heading">
+      <div class="container-fluid">
+        <div class="section-header">
+          <div>
+            <span class="section-num">CORE WORKSPACE //</span>
+            <h2 id="workspace-heading" class="section-title">THREE-BOX RECOMMENDATION CONSOLE</h2>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-load-sample">
+              LOAD DEMO DATASET
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-preferences">
+              RESET PREFERENCES
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-BOX GRID CONTAINER -->
+        <div class="three-boxes-grid">
+
+          <!-- =============================================================
+               BOX 1: DATASET UPLOAD & PREFERENCES
+               ============================================================= -->
+          <div class="console-box" id="box-upload" aria-labelledby="box-1-title">
+            <div class="console-box-header">
+              <div class="box-indicator">
+                <span class="box-tag">BOX 01</span>
+                <h3 id="box-1-title" class="console-box-title">DATASET UPLOAD &amp; INPUTS</h3>
+              </div>
+              <span class="badge" id="dataset-state-badge">NOT LOADED</span>
+            </div>
+
+            <div class="console-box-body">
+              <!-- Upload Dropzone -->
+              <div class="upload-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload CSV file">
+                <svg class="icon-upload" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#000000" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h4 class="upload-title">DRAG &amp; DROP CSV HERE</h4>
+                <p class="upload-sub">or click to browse filesystem</p>
+                <input type="file" id="csv-file-input" accept=".csv" class="visually-hidden">
+                <span class="upload-schema-hint">
+                  Requires: Artist, Duration, Genres, Dance, Acoustic, Instrumental, Valence, Loud (Db), Time Signature, Spotify Track Id
+                </span>
+              </div>
+
+              <!-- Upload Status -->
+              <div id="upload-status" class="status-box hidden" role="status" aria-live="polite">
+                <div class="status-title" id="status-title">STATUS</div>
+                <div class="status-body" id="status-body"></div>
+              </div>
+
+              <!-- Compact Dataset Metrics -->
+              <div class="compact-stats-grid">
+                <div class="compact-stat">
+                  <span class="compact-stat-label">TRACKS</span>
+                  <span class="compact-stat-val" id="stat-tracks">--</span>
+                </div>
+                <div class="compact-stat">
+                  <span class="compact-stat-label">ARTISTS</span>
+                  <span class="compact-stat-val" id="stat-artists">--</span>
+                </div>
+                <div class="compact-stat">
+                  <span class="compact-stat-label">GENRES</span>
+                  <span class="compact-stat-val" id="stat-genres">--</span>
+                </div>
+                <div class="compact-stat">
+                  <span class="compact-stat-label">METERS</span>
+                  <span class="compact-stat-val" id="stat-time-sigs">--</span>
+                </div>
+              </div>
+
+              <!-- Acoustic Presets -->
+              <div class="box-subpanel">
+                <div class="box-subpanel-header">
+                  <span>ACOUSTIC PRESETS (APPROXIMATIONS)</span>
+                </div>
+                <div class="preset-buttons-compact">
+                  <button type="button" class="btn-preset" data-preset="energetic">HIGH ENERGY</button>
+                  <button type="button" class="btn-preset" data-preset="calm">CALM</button>
+                  <button type="button" class="btn-preset" data-preset="instrumental">INSTRUMENTAL</button>
+                  <button type="button" class="btn-preset" data-preset="upbeat">UPBEAT</button>
+                  <button type="button" class="btn-preset" data-preset="somber">MELLOW</button>
+                  <button type="button" class="btn-preset" data-preset="party">PARTY</button>
+                </div>
+              </div>
+
+              <!-- Preferences Form -->
+              <form id="preferences-form" class="box-form">
+                <div class="box-subpanel-header">
+                  <span>AUDIO FEATURES &amp; WEIGHTS</span>
+                </div>
+
+                <!-- Dance Slider -->
+                <div class="feature-row-compact">
+                  <div class="feature-info">
+                    <label for="feat-dance">Danceability</label>
+                    <span class="feature-val" id="val-dance">0.70</span>
+                  </div>
+                  <div class="feature-inputs">
+                    <input type="range" id="feat-dance" name="Dance" min="0" max="1" step="0.01" value="0.70" class="mono-slider">
+                    <select id="weight-dance" name="w_Dance" class="mono-select mono-select-xs" title="Feature Weight">
+                      <option value="0.5">0.5x</option>
+                      <option value="1.0" selected>1.0x</option>
+                      <option value="2.0">2.0x</option>
+                      <option value="3.0">3.0x</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Acoustic Slider -->
+                <div class="feature-row-compact">
+                  <div class="feature-info">
+                    <label for="feat-acoustic">Acousticness</label>
+                    <span class="feature-val" id="val-acoustic">0.20</span>
+                  </div>
+                  <div class="feature-inputs">
+                    <input type="range" id="feat-acoustic" name="Acoustic" min="0" max="1" step="0.01" value="0.20" class="mono-slider">
+                    <select id="weight-acoustic" name="w_Acoustic" class="mono-select mono-select-xs" title="Feature Weight">
+                      <option value="0.5">0.5x</option>
+                      <option value="1.0" selected>1.0x</option>
+                      <option value="2.0">2.0x</option>
+                      <option value="3.0">3.0x</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Instrumental Slider -->
+                <div class="feature-row-compact">
+                  <div class="feature-info">
+                    <label for="feat-instrumental">Instrumental</label>
+                    <span class="feature-val" id="val-instrumental">0.10</span>
+                  </div>
+                  <div class="feature-inputs">
+                    <input type="range" id="feat-instrumental" name="Instrumental" min="0" max="1" step="0.01" value="0.10" class="mono-slider">
+                    <select id="weight-instrumental" name="w_Instrumental" class="mono-select mono-select-xs" title="Feature Weight">
+                      <option value="0.5">0.5x</option>
+                      <option value="1.0" selected>1.0x</option>
+                      <option value="2.0">2.0x</option>
+                      <option value="3.0">3.0x</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Valence Slider -->
+                <div class="feature-row-compact">
+                  <div class="feature-info">
+                    <label for="feat-valence">Valence (Positivity)</label>
+                    <span class="feature-val" id="val-valence">0.60</span>
+                  </div>
+                  <div class="feature-inputs">
+                    <input type="range" id="feat-valence" name="Valence" min="0" max="1" step="0.01" value="0.60" class="mono-slider">
+                    <select id="weight-valence" name="w_Valence" class="mono-select mono-select-xs" title="Feature Weight">
+                      <option value="0.5">0.5x</option>
+                      <option value="1.0" selected>1.0x</option>
+                      <option value="2.0">2.0x</option>
+                      <option value="3.0">3.0x</option>
+                    </select>
+                  </div>
+                </div>
+
+
+                <!-- Loudness Slider -->
+                <div class="feature-row-compact">
+                  <div class="feature-info">
+                    <label for="feat-loud">Loudness (Db)</label>
+                    <span class="feature-val" id="val-loud">-8.0 dB</span>
+                  </div>
+                  <div class="feature-inputs">
+                    <input type="range" id="feat-loud" name="Loud (Db)" min="-60" max="0" step="0.5" value="-8.0" class="mono-slider">
+                    <select id="weight-loud" name="w_Loud (Db)" class="mono-select mono-select-xs" title="Feature Weight">
+                      <option value="0.5">0.5x</option>
+                      <option value="1.0" selected>1.0x</option>
+                      <option value="2.0">2.0x</option>
+                      <option value="3.0">3.0x</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Genre Selector Section -->
+                <div class="box-subpanel">
+                  <div class="box-subpanel-header">
+                    <span>GENRE FILTERS (OPTIONAL)</span>
+                    <div class="genre-quick-actions">
+                      <button type="button" class="btn-link" id="btn-select-all-genres">ALL</button>
+                      <span>/</span>
+                      <button type="button" class="btn-link" id="btn-clear-genres">CLEAR</button>
+                    </div>
+                  </div>
+                  <input type="text" id="genre-search-input" placeholder="Search dataset genres..." class="mono-input mono-input-xs">
+                  <div class="genre-selector-list" id="genre-selector-list" role="group" aria-label="Genre Selection">
+                    <div class="hint-text">Loading dataset genres...</div>
+                  </div>
+                </div>
+
+                <!-- Engine Config Rows -->
+                <div class="config-grid-compact">
+                  <div class="form-group">
+                    <label for="pref-time-sig">Time Signature:</label>
+                    <select id="pref-time-sig" class="mono-select mono-select-xs">
+                      <option value="">Any Meter</option>
+                      <option value="3">3 / 4</option>
+                      <option value="4" selected>4 / 4</option>
+                      <option value="5">5 / 4</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="pref-top-k">Result Count:</label>
+                    <select id="pref-top-k" class="mono-select mono-select-xs">
+                      <option value="5">Top 5</option>
+                      <option value="10" selected>Top 10</option>
+                      <option value="20">Top 20</option>
+                    </select>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="pref-algo-method">Recommender Metric:</label>
+                    <select id="pref-algo-method" class="mono-select mono-select-xs">
+                      <option value="weighted_normalized_distance" selected>Weighted Normalized Distance</option>
+                      <option value="cosine_similarity">Weighted Cosine Similarity</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Generate Action Button -->
+                <div class="box-submit-container">
+                  <button type="submit" class="btn btn-primary btn-block" id="btn-generate">
+                    GENERATE RECOMMENDATIONS
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- =============================================================
+               BOX 2: MEDIA PLAYER
+               ============================================================= -->
+          <div class="console-box" id="box-player" aria-labelledby="box-2-title">
+            <div class="console-box-header">
+              <div class="box-indicator">
+                <span class="box-tag">BOX 02</span>
+                <h3 id="box-2-title" class="console-box-title">MONOCHROME MEDIA PLAYER</h3>
+              </div>
+              <span class="badge" id="player-status-badge">STANDBY</span>
+            </div>
+
+            <div class="console-box-body player-body">
+              <!-- Active Track Information -->
+              <div class="player-track-info">
+                <div class="player-track-top">
+                  <span class="player-track-badge" id="player-track-label">TRACK #1</span>
+                  <span class="player-meta-meter" id="player-meter">4/4 METER</span>
+                </div>
+                <h4 class="player-artist-name" id="player-artist">SELECT A TRACK IN BOX 03</h4>
+                <div class="player-genres-tag" id="player-genres">Genre: Unspecified</div>
+              </div>
+
+              <!-- Spotify Embed Official Player Container -->
+              <div class="player-embed-container" id="player-embed-container">
+                <iframe id="spotify-embed-iframe"
+                  src="https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?utm_source=generator&theme=0"
+                  width="100%"
+                  height="80"
+                  frameBorder="0"
+                  allowfullscreen=""
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                  title="Official Spotify Track Preview Player">
+                </iframe>
+              </div>
+
+              <!-- Monochrome Real-time Waveform Canvas -->
+              <div class="waveform-box">
+                <div class="waveform-label-line">
+                  <span>1-BIT WAVEFORM OSCILLATOR</span>
+                  <span id="oscillator-state">AUDIO CONTEXT IDLE</span>
+                </div>
+                <canvas id="waveform-canvas" width="400" height="70" class="mono-waveform"></canvas>
+              </div>
+
+              <!-- Progress Scrubbing & Timestamps -->
+              <div class="player-progress-section">
+                <div class="player-timestamps">
+                  <span id="player-current-time">0:00</span>
+                  <span id="player-total-time">3:54</span>
+                </div>
+                <input type="range" id="player-progress-bar" min="0" max="100" value="0" step="0.5" class="mono-slider" aria-label="Playback scrub slider">
+              </div>
+
+              <!-- Player Transport Control Bar -->
+              <div class="player-controls-bar">
+                <!-- Shuffle -->
+                <button type="button" class="btn-transport" id="btn-player-shuffle" title="Shuffle recommendations" aria-label="Shuffle">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#000000" stroke-width="2" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8"></polyline>
+                    <line x1="4" y1="20" x2="21" y2="3"></line>
+                    <polyline points="21 16 21 21 16 21"></polyline>
+                    <line x1="15" y1="15" x2="21" y2="21"></line>
+                    <line x1="4" y1="4" x2="9" y2="9"></line>
+                  </svg>
+                </button>
+
+                <!-- Previous -->
+                <button type="button" class="btn-transport" id="btn-player-prev" title="Previous track" aria-label="Previous track">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#000000" stroke-width="2" aria-hidden="true">
+                    <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                    <line x1="5" y1="19" x2="5" y2="5"></line>
+                  </svg>
+                </button>
+
+                <!-- CIRCULAR BLACK PLAY BUTTON WITH WHITE ICON (Master Prompt Requirement) -->
+                <button type="button" class="btn-play-circle" id="btn-player-play" title="Play / Pause Tone & Preview" aria-label="Play or Pause">
+                  <svg id="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="#FFFFFF" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                  <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="#FFFFFF" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                  </svg>
+                </button>
+
+                <!-- Next -->
+                <button type="button" class="btn-transport" id="btn-player-next" title="Next track" aria-label="Next track">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#000000" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                    <line x1="19" y1="5" x2="19" y2="19"></line>
+                  </svg>
+                </button>
+
+                <!-- Repeat -->
+                <button type="button" class="btn-transport" id="btn-player-repeat" title="Toggle repeat" aria-label="Repeat">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#000000" stroke-width="2" aria-hidden="true">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Direct Spotify Link & Audio Source Disclosure -->
+              <div class="player-external-actions">
+                <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-block" id="player-spotify-link">
+                  OPEN ON SPOTIFY WEB PLAYER ↗
+                </a>
+                <p class="player-notice">
+                  * Live playback powered by official Spotify preview embed &amp; browser Web Audio API oscillator. Real audio sources only; no simulated playback.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- =============================================================
+               BOX 3: RECOMMENDATION OUTPUT & RESULTS
+               ============================================================= -->
+          <div class="console-box" id="box-output" aria-labelledby="box-3-title">
+            <div class="console-box-header">
+              <div class="box-indicator">
+                <span class="box-tag">BOX 03</span>
+                <h3 id="box-3-title" class="console-box-title">RECOMMENDATIONS OUTPUT</h3>
+              </div>
+              <div class="box-output-actions">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-export-results" disabled>
+                  EXPORT CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="console-box-body">
+              <!-- Relaxation Alert Banner -->
+              <div id="relaxation-banner" class="alert-box alert-warning hidden" role="alert">
+                <div class="alert-title">GENRE CONSTRAINT RELAXED</div>
+                <div class="alert-body" id="relaxation-message"></div>
+              </div>
+
+              <!-- Output Control Strip -->
+              <div class="output-toolbar hidden" id="results-toolbar">
+                <div class="output-summary-line">
+                  <span id="results-count-text">0 Tracks Recommended</span>
+                  <span id="results-algo-text">Weighted Normalized Distance</span>
+                </div>
+                <div class="output-filters-row">
+                  <div class="toolbar-item">
+                    <label for="sort-results-by">SORT:</label>
+                    <select id="sort-results-by" class="mono-select mono-select-xs">
+                      <option value="rank">Rank</option>
+                      <option value="score_desc">Score</option>
+                      <option value="artist_asc">Artist (A-Z)</option>
+                      <option value="duration_desc">Duration</option>
+                      <option value="dance_desc">Danceability</option>
+                      <option value="valence_desc">Valence</option>
+                    </select>
+                  </div>
+                  <div class="toolbar-item">
+                    <label for="filter-min-score">MIN %:</label>
+                    <select id="filter-min-score" class="mono-select mono-select-xs">
+                      <option value="0">All</option>
+                      <option value="50">50%+</option>
+                      <option value="70">70%+</option>
+                      <option value="85">85%+</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Output Track Cards Container -->
+              <div class="results-grid" id="results-container">
+                <!-- Initial Empty State -->
+                <div class="empty-state" id="results-empty-state">
+                  <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#000000" stroke-width="1.5" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                  </svg>
+                  <h4 class="empty-state-title">AWAITING RECOMMENDATION RUN</h4>
+                  <p class="empty-state-text">
+                    Adjust target preferences in <strong>Box 01</strong> and click "GENERATE RECOMMENDATIONS" to populate ranked matches here.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- /three-boxes-grid -->
+      </div>
+    </section>
+
+    <!-- SECTION E: FAVORITES DRAWER -->
+    <section class="section" id="favorites-section" aria-labelledby="favorites-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num">SAVED ARCHIVE //</span>
+            <h2 id="favorites-heading" class="section-title">FAVORITE TRACKS</h2>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-favorites">EXPORT FAVORITES</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-favorites">CLEAR ALL</button>
+          </div>
+        </div>
+
+        <div class="favorites-grid" id="favorites-container">
+          <div class="empty-state" id="favorites-empty-state">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#000000" stroke-width="1.5" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <h4 class="empty-state-title">NO SAVED FAVORITES</h4>
+            <p class="empty-state-text">
+              Click the heart icon on any card in <strong>Box 03</strong> to store it in your browser's persistent favorites.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F: METHODOLOGY -->
+    <section class="section" id="algorithm-section" aria-labelledby="algo-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num">FORMULATION //</span>
+            <h2 id="algo-heading" class="section-title">MATHEMATICAL METHODOLOGY</h2>
+          </div>
+        </div>
+
+        <div class="algo-content-grid">
+          <div class="algo-card">
+            <h3 class="algo-card-title">1. MIN-MAX NORMALIZATION</h3>
+            <p>
+              Different audio features have vastly different numerical domains. For example, <code>Loud (Db)</code> spans from -60.0 to 0.0 dB, while <code>Dance</code> and <code>Valence</code> exist between 0.0 and 1.0. Directly applying raw distance functions causes loudness to disproportionately bias recommendations.
+            </p>
+            <div class="math-box">
+              x'_{i} = (x_{i} - min_{i}) / (max_{i} - min_{i})
+            </div>
+            <p>
+              Features are scaled into [0, 1] using dataset boundaries. User targets are projected into the same normalized space.
+            </p>
+          </div>
+
+          <div class="algo-card">
+            <h3 class="algo-card-title">2. WEIGHTED NORMALIZED EUCLIDEAN DISTANCE</h3>
+            <p>
+              Given track vector <strong>t'</strong>, user target <strong>u'</strong>, and feature priority weights <strong>w</strong>:
+            </p>
+            <div class="math-box">
+              D(t, u) = &radic; [ &sum; w_j &times; (t'_j - u'_j)&sup2; / &sum; w_j ]
+            </div>
+            <p>
+              Distance <code>D(t, u) &isin; [0, 1]</code> is directly converted into an intuitive percentage match score:
+            </p>
+            <div class="math-box">
+              Match Score = (1.0 - D(t, u)) &times; 100%
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Monochrome Footer -->
+  <footer class="mono-footer" role="contentinfo">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <strong>MONOMUSIC ENGINE</strong> &mdash; 3-Box Architecture (Upload, Player, Output)
+      </div>
+      <div class="footer-right">
+        STRICT 1-BIT DESIGN SYSTEM // NO PAID APIS
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast Container -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
