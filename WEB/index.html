@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUSIC RECOMMENDATION SYSTEM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="window" aria-label="Music Recommender">
+    <header class="window-header">
+      <h1>MUSIC RECOMMENDATION SYSTEM</h1>
+      <p>Upload a dataset, tune your taste, view matches.</p>
+    </header>
+
+    <!-- 1. File Upload -->
+    <section class="panel" aria-label="Upload data file">
+      <div class="panel-label">1. Upload File</div>
+      <label class="upload-box" for="file-input">
+        <input type="file" id="file-input" accept=".csv,.tsv,.json,.txt">
+        <span class="upload-text" id="file-name">Choose a CSV, TSV, or JSON file</span>
+        <span class="upload-meta" id="file-meta">No file loaded</span>
+      </label>
+      <p class="error-text hidden" id="error-msg" role="alert"></p>
+    </section>
+
+    <!-- 2. Taste Filters -->
+    <section class="panel" aria-label="Filter music taste">
+      <div class="panel-label">2. Taste Filters</div>
+
+      <div class="row-grid">
+        <label class="field">
+          <span>Genre</span>
+          <select id="filter-genre" disabled>
+            <option value="">All genres</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Search</span>
+          <input type="text" id="filter-search" placeholder="Artist or genre..." disabled>
+        </label>
+      </div>
+
+      <div class="sliders-grid" id="sliders-section">
+        <label class="slider-field">
+          <span class="slider-head">Dance <strong id="val-dance">0.50</strong></span>
+          <input type="range" id="feat-dance" min="0" max="1" step="0.01" value="0.50" disabled>
+        </label>
+
+        <label class="slider-field">
+          <span class="slider-head">Acoustic <strong id="val-acoustic">0.50</strong></span>
+          <input type="range" id="feat-acoustic" min="0" max="1" step="0.01" value="0.50" disabled>
+        </label>
+
+        <label class="slider-field">
+          <span class="slider-head">Instrumental <strong id="val-instrumental">0.20</strong></span>
+          <input type="range" id="feat-instrumental" min="0" max="1" step="0.01" value="0.20" disabled>
+        </label>
+
+        <label class="slider-field">
+          <span class="slider-head">Valence <strong id="val-valence">0.50</strong></span>
+          <input type="range" id="feat-valence" min="0" max="1" step="0.01" value="0.50" disabled>
+        </label>
+
+        <label class="slider-field slider-wide">
+          <span class="slider-head">Loudness (dB) <strong id="val-loud">-10.0 dB</strong></span>
+          <input type="range" id="feat-loud" min="-35" max="0" step="0.5" value="-10" disabled>
+        </label>
+      </div>
+
+      <div class="row-grid row-actions">
+        <label class="field field-compact">
+          <span>Show</span>
+          <select id="filter-limit" disabled>
+            <option value="5">Top 5</option>
+            <option value="10" selected>Top 10</option>
+            <option value="20">Top 20</option>
+            <option value="0">All</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="btn-reset" disabled>Reset</button>
+          <button type="button" class="btn btn-primary" id="btn-apply" disabled>Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Output Window -->
+    <section class="panel" aria-label="Output">
+      <div class="output-header">
+        <div class="panel-label">3. Output</div>
+        <span class="output-count" id="output-count">0 results</span>
+      </div>
+
+      <div class="output-window" id="output-window" role="region" aria-live="polite">
+        <p class="empty-msg">Upload a file to see matching tracks here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
